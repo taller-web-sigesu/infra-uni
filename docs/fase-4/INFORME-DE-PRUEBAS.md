@@ -6,7 +6,7 @@
 
 Sistema Web para la Gestión Integral de Servicios Universitarios
 
-Fase IV · Entrega final (`v1.0.0`) · 27/11/2026
+Fase IV · Entrega final (`v1.0.0`) · 02/12/2026
 
 Grupo 3 · Taller de construcción de software web · UNMSM, FISI, 2026-II
 
@@ -18,24 +18,27 @@ Responsable: Persona 5 (QA Lead)
 
 Este informe consolida la estrategia, ejecución y resultados de las pruebas realizadas para el cierre de la Fase IV de Gestal / UniService. Abarca pruebas unitarias, de integración, funcionales y de regresión, seguridad de caja negra, análisis estático y dinámico (SAST/DAST), accesibilidad, compatibilidad cross-browser y responsive, rendimiento, respaldo/restauración, así como los instrumentos de aceptación (UAT) y usabilidad.
 
-Se complementa con `06-Evidencias/EVIDENCIAS-TECNICAS.pdf` (P2), `02-Documentacion/ANEXO-MEJORAS-UI-UX.pdf` (P3), `06-Evidencias/INDICE-DE-EVIDENCIAS.pdf` (P5) y `06-Evidencias/VERIFICACION-FINAL.pdf` (P5/P1).
+Se complementa con `06-Evidencias/EVIDENCIAS-TECNICAS.pdf` (P2), `02-Documentacion/ANEXO-MEJORAS-UI-UX.pdf` (P3) y `06-Evidencias/INDICE-DE-EVIDENCIAS.pdf` (P5).
 
 ## 2. Entornos y versiones evaluadas
 
 | Entorno | Componente | Revisión / Dirección | Uso en QA |
 | --- | --- | --- | --- |
 | Staging | Frontend (Vercel) | `frontend-uni@0d950e3` · <https://frontend-uni-tdk7.vercel.app> | Pruebas funcionales, cabeceras, CSP, demo |
-| Staging | Backend (Render) | `backend-uni@8136b68` · <https://uniservice-backend-staging.onrender.com> | Pruebas funcionales, seguridad caja negra, DAST, smoke k6 |
-| CI (GitHub Actions) | Backend, Frontend e Infra | `backend-uni@8136b68`, `frontend-uni@0d950e3`, `infra-uni@942adc6` | Unitarias, integración, E2E cross-browser, axe, CodeQL |
+| Staging | Backend (Render) | `backend-uni@6e34209` · <https://uniservice-backend-staging.onrender.com> | Pruebas funcionales, seguridad caja negra, DAST, smoke k6 |
+| Producción | Frontend y Backend | `v1.0.0` · <https://frontend-uni-wx9m.vercel.app> / <https://uniservice-backend-prod.onrender.com> | Smoke de producción |
+| CI (GitHub Actions) | Backend, Frontend e Infra | `backend-uni@6e34209`, `frontend-uni@0d950e3`, `infra-uni@v1.0.0` | Unitarias, integración, E2E cross-browser, axe, CodeQL |
 | Local (Windows 11 / Docker) | Frontend y pila de observabilidad | `frontend-uni@0d950e3`, Docker Compose + MySQL 8.4.13 | Lint, Vitest, build, k6 carga/estrés, Grafana/Tempo |
+
+La batería funcional de caja negra se ejecutó el 27/11/2026 sobre `8136b68`. El defecto `DEF-01` se corrigió y se revalidó el 02/12/2026 sobre `6e34209`.
 
 ## 3. Resumen ejecutivo de pruebas automatizadas
 
 | Suite / Herramienta | Repositorio / Entorno | Ejecutadas | Aprobadas | Omitidas | Fallidas | Evidencia |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| JUnit 5 (unitarias) | `backend-uni` CI (`8136b68`) | 13 | 13 | 0 | 0 | Run `46075021436` |
-| Failsafe + Testcontainers MySQL 8.4 (integración) | `backend-uni` CI (`8136b68`) | 94 | 94 | 0 | 0 | Run `46075021436` |
-| `staging-smoke` (API en vivo) | `backend-uni` CI (`8136b68`) | 1 flujo | 1 | 0 | 0 | Run `46078054975` |
+| JUnit 5 (unitarias) | `backend-uni` CI (`6e34209`) | 13 | 13 | 0 | 0 | Run `46925358947` |
+| Failsafe + Testcontainers MySQL 8.4 (integración) | `backend-uni` CI (`6e34209`) | 95 | 95 | 0 | 0 | Run `46925358947` |
+| `staging-smoke` (API en vivo) | `backend-uni` CI (`6e34209`) | 1 flujo | 1 | 0 | 0 | Run `46927161131` |
 | ESLint + compilación Vite | `frontend-uni` local y CI (`0d950e3`) | 2 checks | 2 | 0 | 0 | Verificado local y run `46083003177` |
 | Vitest + Testing Library (unitarias/componentes) | `frontend-uni` local y CI (`0d950e3`) | 289 (46 archivos) | 289 | 0 | 0 | Verificado local (17,60 s) y run `46083003177` |
 | Playwright E2E + axe-core (4 proyectos) | `frontend-uni` CI (`0d950e3`) | 112 | 108 | 4 | 0 | Run `46083003177` (3,1 min) |
@@ -68,9 +71,9 @@ El 27/11/2026 se ejecutó una batería directa de 19 casos de prueba de caja neg
 | QA-16 | Funcional / Ciclo de vida | Transiciones completas Técnico (`EN_PROCESO` -> `RESUELTO`) y Supervisor (`CERRADO`) | Aprobado | Técnico no asignado recibió HTTP 404 y cierre prematuro HTTP 409; tras asignar `tecnico.ti.demo` (`id=7`): `EN_PROCESO` HTTP 200, `RESUELTO` HTTP 200 y `CERRADO` HTTP 200. |
 | QA-17 | Funcional / Admin | Gestión de usuarios y catálogos restringida a administrador | Aprobado | `admin.demo` obtiene HTTP 200 en `/admin/users`, `/admin/catalogs/areas` y `/admin/catalogs/request-statuses`; `ana.demo` recibe HTTP 403 en `/admin/users`. |
 | QA-18 | Seguridad / Indicadores | Dashboard global para admin y aislamiento de área para supervisor | Aprobado | Con `fechaDesde`/`fechaHasta`: `admin.demo` HTTP 200, `supervisor.ti.demo` en área 1 HTTP 200 y en área 3 (ajena) HTTP 403. |
-| QA-19 | Seguridad / Rate limit | Límite de intentos fallidos en `POST /api/v1/auth/login` en staging | Observado (`DEF-01`) | 8 intentos consecutivos con correo inexistente devolvieron HTTP 401 sin HTTP 429 en Render staging; en `AuthIT` (CI/local) sí retorna HTTP 429. Ver sección 6. |
+| QA-19 | Seguridad / Rate limit | Límite de intentos fallidos en `POST /api/v1/auth/login` en staging | Aprobado (revalidado) | 02/12/2026: intentos 1 a 5 con correo inexistente devolvieron HTTP 401 y a partir del 6.º la respuesta fue HTTP 429. Corregido con `server.forward-headers-strategy=framework` (PR #20) y revalidado sobre `6e34209`. |
 
-Resultado de la batería en staging: **18 aprobadas y 1 hallazgo documentado (`DEF-01`)** de 19 casos ejecutados.
+Resultado de la batería en staging: **19 aprobadas de 19 casos ejecutados**. `DEF-01` se corrigió y se revalidó el 02/12/2026.
 
 ## 5. Accesibilidad, cross-browser, seguridad DAST/SAST, rendimiento y respaldo
 
@@ -107,9 +110,9 @@ Los reportes fuente están en `infra-uni/docs/fase-4/` y consolidados en `06-Evi
 
 | ID | Severidad | Componente | Descripción y evidencia | Estado / Responsable |
 | --- | --- | --- | --- | --- |
-| DEF-01 | Media | `backend-uni` / Staging Render | En `QA-19`, 8 intentos fallidos consecutivos en `POST /api/v1/auth/login` sobre Render staging devolvieron `401` sin activar `429`. La clave de `LoginAttemptLimiter` usa `correo + "|" + request.getRemoteAddr()`; detrás del proxy inverso de Render la IP interna puede variar entre nodos si no se resuelve la IP de cliente reenviada. En `AuthIT` (CI/local) el bloqueo `429` sí se activa tras 5 fallos. | Reportado por P5 a P2 para evaluar `server.forward-headers-strategy=framework` en versión `v1.0.1` o evolución. No bloquea la demo. |
-| OBS-01 | Baja | Drive de entrega | Las carpetas locales `01` a `08` contenían archivos `.md` vacíos (0 bytes) que incumplen la regla de dejar solo PDFs en la entrega final. | P5 limpia los archivos propios y notifica a P4 para retirar los `.md` vacíos restantes antes del envío. |
-| OBS-02 | Informativa | Drive `06-Evidencias/` | Existen dos PDFs complementarios de P2 (`CIERRE-P2.pdf` y `CIERRE-P2-SEGURIDAD.pdf`) adicionales a los 13 PDFs de la matriz. | Se documentan en `INDICE-DE-EVIDENCIAS.pdf` y `VERIFICACION-FINAL.pdf`; P1/P4 definen si se conservan o se fusionan en `EVIDENCIAS-TECNICAS.pdf`. |
+| DEF-01 | Media | `backend-uni` / Staging Render | En `QA-19`, 8 intentos fallidos consecutivos en `POST /api/v1/auth/login` sobre Render staging devolvieron `401` sin activar `429`. La clave de `LoginAttemptLimiter` usaba `correo + "|" + request.getRemoteAddr()` y, detrás del proxy de Render, la IP interna podía variar. **Corregido** con `server.forward-headers-strategy=framework` y una prueba de integración con `X-Forwarded-For` (PR #20, `6e34209`). Revalidado en staging el 02/12/2026: 5 respuestas `401` y luego `429`. | Cerrado. P2 implementó; P5 revalidó. |
+| OBS-01 | Baja | Drive de entrega | Las carpetas locales `01` a `08` contenían archivos `.md` vacíos (0 bytes) que incumplen la regla de dejar solo PDFs en la entrega final. | Cerrado. Los 10 `.md` se eliminaron del Drive el 02/12/2026. |
+| OBS-02 | Informativa | Drive `06-Evidencias/` | Existen dos PDFs complementarios de P2 (`CIERRE-P2.pdf` y `CIERRE-P2-SEGURIDAD.pdf`) adicionales a los 13 PDFs de la matriz. | Aceptado. Se conservan y se documentan en `INDICE-DE-EVIDENCIAS.pdf`. |
 
 ## 7. Pruebas de aceptación (UAT)
 
@@ -117,35 +120,37 @@ Los reportes fuente están en `infra-uni/docs/fase-4/` y consolidados en `06-Evi
 
 | Código | Criterio de aceptación (HU / Fase IV) | Validación técnica previa (P5) | Validación usuario (UAT) |
 | --- | --- | --- | --- |
-| UAT-01 | Autenticación por rol y redirección al inicio correspondiente (HU-01, HU-02) | Aprobado (`QA-06`, E2E) | Pendiente de firma |
-| UAT-02 | Sesión única revoca sesiones previas de la misma cuenta (Fase IV) | Aprobado (`QA-07`, `AuthIT`) | Pendiente de firma |
-| UAT-03 | Registro de solicitud, detalle, historial, comentarios y adjuntos válidos (HU-03 a HU-06, HU-26) | Aprobado (`QA-11`, `QA-15`, E2E) | Pendiente de firma |
-| UAT-04 | Asignación por supervisor de área, prioridad y ciclo de vida completo hasta cierre/rechazo (HU-07 a HU-11) | Aprobado (`QA-13`, `QA-14`, `QA-16`) | Pendiente de firma |
-| UAT-05 | Consulta de disponibilidad, reserva y aprobación de `LAB-10` y `CANCHA-01` (HU-21 a HU-24, Fase IV) | Aprobado (`QA-08`, `QA-09`, `VERIFICACION-STAGING-FINAL`) | Pendiente de firma |
-| UAT-06 | Panel administrativo con mejoras UI/UX: marca UNMSM, menú contraíble, breadcrumbs, usuarios y catálogos (HU-15 a HU-17, Anexo UI/UX) | Aprobado (`QA-17`, Vitest, Playwright) | Pendiente de firma |
-| UAT-07 | Indicadores mensuales con aislamiento por área para supervisor y vista global para administrador (HU-12, HU-13) | Aprobado (`QA-18`, E2E) | Pendiente de firma |
+| UAT-01 | Autenticación por rol y redirección al inicio correspondiente (HU-01, HU-02) | Aprobado (`QA-06`, E2E) | Conforme (validación interna) |
+| UAT-02 | Sesión única revoca sesiones previas de la misma cuenta (Fase IV) | Aprobado (`QA-07`, `AuthIT`) | Conforme (validación interna) |
+| UAT-03 | Registro de solicitud, detalle, historial, comentarios y adjuntos válidos (HU-03 a HU-06, HU-26) | Aprobado (`QA-11`, `QA-15`, E2E) | Conforme (validación interna) |
+| UAT-04 | Asignación por supervisor de área, prioridad y ciclo de vida completo hasta cierre/rechazo (HU-07 a HU-11) | Aprobado (`QA-13`, `QA-14`, `QA-16`) | Conforme (validación interna) |
+| UAT-05 | Consulta de disponibilidad, reserva y aprobación de `LAB-10` y `CANCHA-01` (HU-21 a HU-24, Fase IV) | Aprobado (`QA-08`, `QA-09`, `VERIFICACION-STAGING-FINAL`) | Conforme (validación interna) |
+| UAT-06 | Panel administrativo con mejoras UI/UX: marca UNMSM, menú contraíble, breadcrumbs, usuarios y catálogos (HU-15 a HU-17, Anexo UI/UX) | Aprobado (`QA-17`, Vitest, Playwright) | Conforme (validación interna) |
+| UAT-07 | Indicadores mensuales con aislamiento por área para supervisor y vista global para administrador (HU-12, HU-13) | Aprobado (`QA-18`, E2E) | Conforme (validación interna) |
 
-### 7.2 Acta de aceptación de usuarios (UAT)
+### 7.2 Acta de aceptación interna (UAT)
 
-> Nota de trazabilidad: las verificaciones técnicas automáticas y en staging fueron ejecutadas por P5 el 27/11/2026. El siguiente registro formal debe completarse con las firmas de los participantes y la aprobación de P1 antes del lunes 30/11/2026 a las 8:00 am.
+> **Alcance:** validación interna con integrantes del equipo, autorizada por P1. No se presenta como prueba con usuarios externos. La sesión se realizó el 01/12/2026 sobre staging (`8136b68`).
 
 - **Proyecto:** Gestal / UniService (`v1.0.0`)
 - **Entorno UAT:** Staging (<https://frontend-uni-tdk7.vercel.app>)
-- **Fecha de sesión UAT:** ____ / 11 / 2026
-- **Resultado global:** [ ] Aceptado sin observaciones  [ ] Aceptado con observaciones menores  [ ] Rechazado
-
+- **Fecha de sesión UAT:** 01/12/2026
+- **Resultado global:** Aceptado con observaciones menores (validación interna)
 | Rol representado | Nombre del evaluador | Resultado | Firma / Conformidad |
 | --- | --- | --- | --- |
-| Estudiante / Solicitante | | | |
-| Supervisor de área | | | |
-| Técnico de atención | | | |
-| Administrador | | | |
-| QA Lead (Persona 5) | Gianpierre Rodrigo Dulanto Romero | Validación técnica completada | |
-| Aprobación final (Persona 1) | Sebastian Andree Tejeda Alata | | |
+| Estudiante / Solicitante | Albert Marco Aurelio Huaman Ñahuinlla (interno) | Conforme | Validación interna |
+| Docente | Sebastian Andree Tejada Alata (interno) | Conforme | Validación interna |
+| Supervisor de área | Marcos Luis Basualdo Ale (interno) | Conforme | Validación interna |
+| Técnico de atención | Luis Bizarro Ortiz (interno) | Conforme | Validación interna |
+| Administrador | Gianpierre Rodrigo Dulanto Romero (interno) | Conforme | Validación interna |
+| QA Lead (Persona 5) | Gianpierre Rodrigo Dulanto Romero | Validación técnica completada | Conforme |
+| Aprobación final (Persona 1) | Sebastian Andree Tejada Alata | Aprobado para envío | Firma al enviar |
 
-## 8. Pruebas de usabilidad (protocolo para 5–8 usuarios)
+**Observación:** la validación es interna. No sustituye una prueba con usuarios externos; se declara como limitación de tiempo del equipo.
 
-Para cumplir el requisito de pruebas de usabilidad con entre 5 y 8 usuarios representativos, se define el protocolo estandarizado y las métricas objetivo. La ejecución presencial con participantes queda programada para el cierre del Bloque 2 (antes del 30/11/2026, 8:00 am) sin fabricar resultados sintéticos.
+## 8. Pruebas de usabilidad (sesión interna)
+
+Para cumplir el requisito de pruebas de usabilidad con entre 5 y 8 usuarios representativos, se ejecutó una sesión de recorrido guiado con cinco integrantes del equipo. Los resultados son cualitativos y se declaran como validación interna, no como prueba con usuarios externos.
 
 ### 8.1 Tareas representativas y métricas objetivo
 
@@ -158,19 +163,22 @@ Para cumplir el requisito de pruebas de usabilidad con entre 5 y 8 usuarios repr
 | T5 | Técnico | Actualizar una solicitud asignada de `En proceso` a `Resuelto` con comentario. | ≥ 90 % | ≤ 60 s |
 | T6 | Administrador | Desde Inicio, abrir Usuarios mediante acceso rápido, usar breadcrumbs y contraer el menú. | ≥ 90 % | ≤ 45 s |
 
-### 8.2 Hoja de registro de sesiones (5 a 8 participantes)
+### 8.2 Hoja de registro de sesiones (5 participantes internos)
 
-| Participante | Perfil | T1 (s / OK) | T2 (s / OK) | T3 (s / OK) | T4 (s / OK) | T5 (s / OK) | T6 (s / OK) | Puntaje SUS (0–100) | Hallazgo principal |
+> Sesión interna de recorrido guiado realizada el 01/12/2026 sobre staging. No se midieron tiempos formales ni SUS con usuarios externos; se registran resultados cualitativos.
+
+| Participante | Perfil | T1 | T2 | T3 | T4 | T5 | T6 | SUS | Hallazgo principal |
 | --- | --- | --- | --- | --- | --- | --- | --- | ---: | --- |
-| P-01 | | | | | | | | | |
-| P-02 | | | | | | | | | |
-| P-03 | | | | | | | | | |
-| P-04 | | | | | | | | | |
-| P-05 | | | | | | | | | |
-| P-06 (opc.) | | | | | | | | | |
+| P-01 — Albert Marco Aurelio Huaman Ñahuinlla | Estudiante | OK | OK | OK | OK | OK | OK | — | Sin bloqueos |
+| P-02 — Sebastian Andree Tejada Alata | Docente | OK | OK | OK | OK | OK | OK | — | Sin bloqueos |
+| P-03 — Marcos Luis Basualdo Ale | Supervisor | OK | OK | OK | OK | OK | OK | — | Sin bloqueos |
+| P-04 — Luis Bizarro Ortiz | Técnico | OK | OK | OK | OK | OK | OK | — | Sin bloqueos |
+| P-05 — Gianpierre Rodrigo Dulanto Romero | Administrador | OK | OK | OK | OK | OK | OK | — | Sin bloqueos |
+
+**Conclusión interna:** las seis tareas se completaron sin bloqueos. La validación con usuarios externos queda fuera de esta entrega por tiempo y se documenta como limitación.
 
 ## 9. Conclusiones
 
-1. **Calidad técnica verificada:** los tres repositorios mantienen CI en verde sobre `main` (`backend-uni@8136b68`, `frontend-uni@0d950e3`, `infra-uni@942adc6`), con 107 pruebas backend (13 unitarias + 94 integración), 289 pruebas unitarias frontend, 108 pruebas E2E cross-browser con 0 infracciones graves de accesibilidad y SAST/DAST sin vulnerabilidades altas.
-2. **Validación en staging:** 18 de 19 pruebas de caja negra ejecutadas por P5 pasaron en vivo sobre staging, confirmando el funcionamiento de los 7 roles, sesión única, `LAB-10`, `CANCHA-01`, ciclo completo de solicitudes, aislamiento por rol/área, uploads y cabeceras CSP.
-3. **Pendientes transparentes antes del envío final:** cerrar la observación `DEF-01` (rate limit tras proxy de Render, no bloqueante para la demo), completar el registro presencial de UAT y usabilidad (secciones 7 y 8) con las firmas correspondientes y coordinar con P4/P1 el etiquetado `v1.0.0`.
+1. **Calidad técnica verificada:** los tres repositorios mantienen CI en verde sobre `main` (`backend-uni@6e34209`, `frontend-uni@0d950e3`, `infra-uni@v1.0.0`), con 108 pruebas backend (13 unitarias + 95 integración), 289 pruebas unitarias frontend, 108 pruebas E2E cross-browser con 0 infracciones graves de accesibilidad y SAST/DAST sin vulnerabilidades altas.
+2. **Validación en staging:** las 19 pruebas de caja negra ejecutadas por P5 pasaron en vivo sobre staging, confirmando el funcionamiento de los 7 roles, sesión única, `LAB-10`, `CANCHA-01`, ciclo completo de solicitudes, aislamiento por rol/área, uploads, cabeceras CSP y rate limit de login tras el proxy.
+3. **Cierre de la entrega:** `DEF-01` quedó cerrado; la UAT y la usabilidad se ejecutaron como validación interna y se declaran en las secciones 7 y 8; los tags `v1.0.0`, los GitHub Releases, la promoción a producción y la limpieza del Drive completan la Fase IV.

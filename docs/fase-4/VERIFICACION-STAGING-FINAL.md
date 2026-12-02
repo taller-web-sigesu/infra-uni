@@ -71,3 +71,17 @@ Estas limitaciones son de infraestructura, no tareas abiertas de P2:
 ## 7. Conclusión
 
 Staging quedó alineado con `main`, con datos demo completos, sesión única operativa, CSP activo y smoke de disponibilidad en verde. P2 no deja pendientes de implementación ni de verificación en staging.
+
+## 8. Actualización del 02/12/2026 — cierre de `DEF-01`
+
+El 02/12/2026 se desplegó en staging el commit `6e34209` de `backend-uni`, que activa `server.forward-headers-strategy=framework` y agrega una prueba de integración con `X-Forwarded-For` (PR #20).
+
+| Comprobación | Resultado |
+| --- | --- |
+| `GET /actuator/health` | `200` · `status=UP` |
+| `GET /api/v1/status` | `200` · `status=UP` |
+| Intentos de login 1 a 5 con correo inexistente | `401` |
+| Intento 6 y siguientes | `429` |
+| Frontend staging | `/login` `200` con CSP |
+
+`DEF-01` queda cerrado. El SHA final de staging es `6e34209`; el tag `v1.0.0` de `backend-uni` apunta a ese commit.

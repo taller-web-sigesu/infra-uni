@@ -6,7 +6,7 @@
 
 Sistema Web para la Gestión Integral de Servicios Universitarios
 
-Fase IV · Entrega final (`v1.0.0`) · 27/11/2026
+Fase IV · Entrega final (`v1.0.0`) · 02/12/2026
 
 Grupo 3 · Taller de construcción de software web · UNMSM, FISI, 2026-II
 

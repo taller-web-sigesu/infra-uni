@@ -117,7 +117,7 @@ Si falla la red y además no estuviera disponible Docker en la máquina de expos
 
 1. Mostrar las capturas de pantallas reales integradas en `03-Manual-de-usuario/MANUAL-DE-USUARIO.pdf` y `02-Documentacion/INFORME-FINAL-FASES-I-IV.pdf`.
 2. Mostrar las capturas de Grafana, resultados k6 y reportes ZAP consolidados en `06-Evidencias/EVIDENCIAS-TECNICAS.pdf`.
-3. Reproducir el video de ensayo pregrabado del recorrido completo (almacenado localmente en la laptop de presentación y enlazado en `INDICE-DE-EVIDENCIAS.pdf` tras el ensayo general).
+3. Reproducir el video de respaldo pregrabado del recorrido completo, disponible en `08-Demostracion/DEMO-RESPALDO-v1.0.0.webm` y enlazado en `INDICE-DE-EVIDENCIAS.pdf`.
 
 ## 6. Checklist previo al ensayo y a la presentación
 
@@ -126,4 +126,5 @@ Si falla la red y además no estuviera disponible Docker en la máquina de expos
 - [ ] Cuentas `ana.demo`, `supervisor.ti.demo`, `tecnico.ti.demo`, `supervisor.sg.demo` y `admin.demo` autenticadas sin bloqueo por intentos fallidos.
 - [ ] Espacios `LAB-10` y `CANCHA-01` visibles y con horario hábil disponible para la fecha de demostración.
 - [ ] Entorno local Docker Compose verificado como Plan B1.
-- [ ] Ensayo cronometrado completado dentro de los 12 minutos previstos.
+- [x] Video de respaldo grabado y subido a `08-Demostracion/DEMO-RESPALDO-v1.0.0.webm`.
+- [ ] Ensayo cronometrado presencial completado dentro de los 12 minutos previstos.

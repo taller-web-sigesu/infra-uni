@@ -1094,7 +1094,7 @@ Se implementaron Docker para desarrollo y para el backend de producción, CI/CD 
 
 ### 15.4 Fase IV: verificación, operación y cierre
 
-La Fase IV, última del curso, convierte el Release Candidate en la versión final `v1.0.0`. Se trabajó en dos bloques: el bloque 1, hasta el 23/11/2026, cubrió el backend, la observabilidad, la seguridad, la UI/UX y los documentos base. El bloque 2, hasta el 30/11/2026, cubre las pruebas de aceptación y de usuario, la verificación y la aprobación final.
+La Fase IV, última del curso, convierte el Release Candidate en la versión final `v1.0.0`. Se trabajó en dos bloques: el bloque 1, hasta el 23/11/2026, cubrió el backend, la observabilidad, la seguridad, la UI/UX y los documentos base. El bloque 2, hasta el 02/12/2026, cubrió las pruebas de aceptación y de usuario, la verificación, los tags y la aprobación final.
 
 | Frente | Resultado | Evidencia |
 | :---- | :---- | :---- |
@@ -1194,17 +1194,22 @@ El curso exige mantener un **registro de uso de IA** por cada utilización signi
 
 | Punto de la rúbrica | Estado | Evidencia |
 | --- | --- | --- |
-| Aplicación desplegada | ✅ | Staging y producción; producción actualizada al RC.2. |
+| Aplicación desplegada | ✅ | Staging y producción actualizadas a `v1.0.0`; smoke de producción en verde. |
 | API documentada | ✅ | Swagger, OpenAPI y `/v3/api-docs`. |
 | CI/CD | ✅ | Workflows en verde y deploy de producción aprobado. |
 | Autenticación | ✅ | Verificada en staging, producción y Compose. |
 | Autorización | ✅ | Pruebas por rol y por recurso. |
-| Seguridad | ✅ | Auth, RBAC, validación, secretos, OWASP y cabeceras. |
-| Pruebas | ✅ | Unitarias, integración, E2E y smoke. |
+| Seguridad | ✅ | Auth, RBAC, validación, secretos, OWASP, cabeceras y rate limit tras proxy. |
+| Pruebas | ✅ | Unitarias, integración, E2E, smoke, UAT interna y usabilidad interna. |
 | Evidencias de automatización | ✅ | `EVIDENCIAS.md`, runs de GitHub Actions y reportes. |
-| Release Candidate | ✅ | `v1.0.0-rc.2` en los tres repositorios. |
+| Release final | ✅ | `v1.0.0` en los tres repositorios. |
 
-**Release Candidate:**
+**Release final:**
+- https://github.com/taller-web-sigesu/frontend-uni/releases/tag/v1.0.0
+- https://github.com/taller-web-sigesu/backend-uni/releases/tag/v1.0.0
+- https://github.com/taller-web-sigesu/infra-uni/releases/tag/v1.0.0
+
+**Release Candidate (histórico):**
 - https://github.com/taller-web-sigesu/frontend-uni/releases/tag/v1.0.0-rc.2
 - https://github.com/taller-web-sigesu/backend-uni/releases/tag/v1.0.0-rc.2
 - https://github.com/taller-web-sigesu/infra-uni/releases/tag/v1.0.0-rc.2
@@ -1222,9 +1227,9 @@ El detalle está en [`DELIBERADAMENTE-NO-HECHO.md`](https://github.com/taller-we
 ### 17.7 Limitaciones conocidas del RC.2
 
 1. **Evidencias:** staging y producción usan almacenamiento local temporal; Supabase queda para Fase IV.
-2. **Revisión independiente:** las PRs finales se integraron con bypass de administrador; queda como tarea de gobierno del equipo.
-3. **Registro de IA:** el informe contiene el resumen; el archivo histórico del repositorio conserva filas con “Responsable: Completar”.
-4. **E2E reales:** los escenarios nuevos de HU-16/HU-19 pasan contra staging y contra el Compose local; la regresión completa de 24 escenarios se conserva de la pasada real previa.
+2. **Revisión independiente:** los cambios se integraron mediante PRs con CI; algunos merges finales usaron bypass administrativo por disponibilidad de revisores. Se usa el historial de PRs y los runs de CI como evidencia.
+3. **Registro de IA:** el registro existente quedó completo con responsables y se mantiene en el repositorio.
+4. **UAT y usabilidad:** se ejecutaron como validación interna con integrantes del equipo; no se presentan como usuarios externos.
 
 ## 18\. Fase IV: pruebas, seguridad, observabilidad y rendimiento
 
@@ -1262,7 +1267,7 @@ La arquitectura de la sección 12 se mantiene: monolito modular Spring Boot, SPA
 | Carga y estrés | k6 2.4.0 | Sección 18.6. |
 | Seguridad estática | CodeQL backend y CodeQL frontend | En verde en CI. |
 | Seguridad dinámica | OWASP ZAP 2.17.0 (activo) | Sección 18.4. |
-| Aceptación, usabilidad, accesibilidad y navegadores | UAT con usuarios, axe y Chromium, Firefox y WebKit | Consolidado en `INFORME-DE-PRUEBAS.pdf` (bloque 2). |
+| Aceptación, usabilidad, accesibilidad y navegadores | UAT interna, axe y Chromium, Firefox y WebKit | Consolidado en `INFORME-DE-PRUEBAS.pdf`. |
 
 Pruebas nuevas de la Fase IV: `AuthIT` (sesión única, revocación de JWT y refresh, concurrencia), `DemoDataIT` (cuentas y ambientes demo), `RequestLifecycleIT` (duplicados, asignación por área, rechazo y reingreso), `TelemetryIT` (permisos de Actuator) y regresiones de `AttachmentIT`, `SignedDownloadIT` y `OpenApiContractIT`.
 
@@ -1280,11 +1285,14 @@ Pruebas nuevas de la Fase IV: `AuthIT` (sesión única, revocación de JWT y ref
 | SEG-02 | Informativa | `Access-Control-Allow-Origin: *` en recursos estáticos públicos, sin credenciales. | Clasificado. |
 | SEG-03 | Informativa | Gitleaks: clave ficticia en una prueba unitaria. | Falso positivo. |
 | SEG-04 | Baja | Contraseña generada en XML de `target/` (no versionados). | Revisar al publicar evidencias. |
-| SEG-05 | Cerrado | SHA de staging confirmado en Render (`8136b68`); health/status 200 y smoke en verde. |
+| SEG-05 | Cerrado | SHA de staging confirmado en Render (`6e34209`); health/status 200 y smoke en verde. |
 | SEG-06 | Aceptado | Pila de observabilidad local; no se despliega en Render free. |
 | SEG-07 | Informativa | Cuentas demo con contraseña compartida en staging. | Deshabilitarlas tras la sustentación. |
+| DEF-01 | Media | Rate limit de login no activaba `429` detrás del proxy de Render. | **Cerrado.** Corregido con `forward-headers-strategy=framework` y prueba con `X-Forwarded-For` (PR #20); revalidado en staging el 02/12/2026. |
 
 **Escaneo de secretos.** Gitleaks 8.28.0 sobre la historia y el árbol de `backend-uni` e `infra-uni`: una coincidencia en total, un falso positivo, y ninguna credencial real. El procedimiento de rotación está en el informe de seguridad.
+
+**Producción.** El 02/12/2026 se promovió `v1.0.0`: backend `6e34209` con `health`/`status` en 200 y rate limit de login activo (`429` desde el sexto intento); frontend `f04f3a6` con `/login` en 200, CSP activa y rewrite al backend de producción.
 
 ### 18.5 Observabilidad
 
@@ -1301,7 +1309,7 @@ Verificada en local con Prometheus, Blackbox, Tempo y Grafana: tres targets UP, 
 | `GestalDeploymentFailed` | Despliegue de producción fallido. |
 | `GestalLoginRejectionsHigh` | 20 o más rechazos de login en 5 min. |
 
-Retención configurada: 15 días de métricas y 7 de trazas, según ADR-0003. Staging quedó en `8136b68` con health/status 200, métricas protegidas y smoke en verde; la pila completa Grafana/Prometheus/Tempo se valida en local. La retención de 30 días de logs y el canal externo de alertas se aceptan como limitación del plan free.
+Retención configurada: 15 días de métricas y 7 de trazas, según ADR-0003. Staging quedó en `6e34209` con health/status 200, métricas protegidas, rate limit de login activo y smoke en verde; la pila completa Grafana/Prometheus/Tempo se valida en local. La retención de 30 días de logs y el canal externo de alertas se aceptan como limitación del plan free.
 
 ### 18.6 Rendimiento
 
@@ -1337,7 +1345,7 @@ Los diez cambios de UI/UX acordados son: cerrar sesión al pie del sidebar, brea
 1. **Objetivo cumplido.** Gestal centraliza el registro, la asignación, el seguimiento, la medición (SLA e indicadores) y la auditoría de las solicitudes de servicio, y suma la reserva de ambientes. Las 29 historias de usuario están implementadas y desplegadas en staging y producción.
 2. **Arquitectura adecuada.** El monolito modular, con tres repositorios y un contrato OpenAPI, fue suficiente para el alcance y la carga medida. Agregar microservicios, un gateway o mensajería habría complicado el sistema sin un beneficio demostrable.
 3. **Calidad verificable.** Cada cambio pasó por PR, revisión y CI con pruebas unitarias, de integración con MySQL real (Testcontainers), E2E, contrato, SAST y smoke. Cada afirmación de los informes se respalda con una ejecución enlazada.
-4. **Seguridad por capas.** La autorización se aplica en el servidor por rol y por recurso, y se verificó con regresiones y una matriz explícita. El riesgo pendiente más relevante (CSP) está identificado y aceptado.
+4. **Seguridad por capas.** La autorización se aplica en el servidor por rol y por recurso, y se verificó con regresiones y una matriz explícita. La CSP está desplegada en staging y producción; el rate limit de login se corrigió para operar detrás de proxy.
 5. **Operable.** Métricas, trazas, logs correlacionados, alertas y runbook permiten detectar y diagnosticar incidentes. El despliegue a producción exige aprobación y comprueba la salud.
 
 ### 19.2 Lecciones aprendidas
@@ -1351,7 +1359,7 @@ Los diez cambios de UI/UX acordados son: cerrar sesión al pie del sidebar, brea
 
 ### 19.3 Trabajo futuro
 
-CSP en el frontend, almacenamiento persistente de evidencias en Supabase, observabilidad gestionada en staging con 30 días de logs, prueba periódica de restauración, notificaciones, recuperación de contraseña por correo, reservas recurrentes y transferencia formal de solicitudes entre áreas.
+Almacenamiento persistente de evidencias en Supabase, observabilidad gestionada en staging con 30 días de logs, prueba periódica de restauración, notificaciones, recuperación de contraseña por correo, reservas recurrentes y transferencia formal de solicitudes entre áreas.
 
 ## 20\. Limitaciones conocidas de `v1.0.0`
 
@@ -1361,6 +1369,7 @@ CSP en el frontend, almacenamiento persistente de evidencias en Supabase, observ
 4. **Canal externo de alertas:** las seis reglas se validan en local; el canal gestionado depende de un proveedor.
 5. **Cuentas demo:** comparten contraseña ficticia en staging; se deshabilitan al cerrar la sustentación.
 6. **Cold start:** Render free puede dormir la instancia; el frontend muestra el login y el tiempo de arranque se documenta aparte.
+7. **Validación con usuarios:** la UAT y la usabilidad se hicieron con integrantes del equipo como validación interna, no con usuarios externos.
 
 La lista completa de exclusiones está en `DELIBERADAMENTE-NO-HECHO.md`.
 

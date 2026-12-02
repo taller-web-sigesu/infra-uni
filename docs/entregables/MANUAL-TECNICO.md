@@ -283,7 +283,7 @@ docker compose exec -T mysql sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" "$MYSQ
 
 **Restauración en Railway:** desde el panel del servicio MySQL, elegir el respaldo y restaurarlo. Después, reiniciar el backend en Render y verificar `health = UP`, el login y una consulta de solicitudes.
 
-> La prueba de restauración documentada que exige ADR-0004 aún no tiene evidencia. Se debe registrar en `VERIFICACION-FINAL.pdf`.
+> La prueba de restauración de ADR-0004 quedó verificada el 27/11/2026: 27 tablas y 460 filas restauradas sin diferencias. La evidencia está en `docs/fase-4/VERIFICACION-BACKUP-RESTORE.md`.
 
 ## 13. Operación diaria
 

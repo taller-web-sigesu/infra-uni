@@ -1,7 +1,7 @@
 # Release notes — `v1.0.0`
 
 **Gestal / UniService: release final de la Fase IV.**  
-Versión anterior: `v1.0.0-rc.2` (16/11/2026). Documento preparado el 22/11/2026 por el Grupo 3.
+Versión anterior: `v1.0.0-rc.2` (16/11/2026). Documento actualizado el 02/12/2026 por el Grupo 3.
 
 `v1.0.0` cierra las cuatro fases del curso. Sobre el Release Candidate de la Fase III, esta versión incorpora las decisiones de alcance, la sesión única por cuenta, los datos de demostración, la observabilidad, las pruebas de seguridad y de rendimiento y la documentación de cierre.
 
@@ -51,6 +51,7 @@ Versión, release notes, informe final de las Fases I–IV, manual de usuario, m
 
 ## 2. Correcciones
 
+- **Rate limit detrás del proxy de Render** ([backend-uni#20](https://github.com/taller-web-sigesu/backend-uni/pull/20)). Se activó `server.forward-headers-strategy=framework` para usar la IP reenviada por el proxy y se agregó una prueba de integración con `X-Forwarded-For`. Revalidado en staging y producción el 02/12/2026: cinco intentos fallidos devuelven `401` y el sexto `429`. Cierra `DEF-01`.
 - Se eliminaron los tags `v1.0.0` antiguos (`c8fe871`, `9d88468` y `67475d8`) para que `v1.0.0` apunte únicamente al `main` final.
 - Se sanitizaron los resúmenes k6. Las evidencias no contienen JWT ni datos privados del setup.
 - E2E de categorías: la prueba espera la recarga de la tabla ([frontend-uni#22](https://github.com/taller-web-sigesu/frontend-uni/pull/22)).
@@ -75,6 +76,7 @@ Versión, release notes, informe final de las Fases I–IV, manual de usuario, m
 | Respaldos | Restauración verificada en una base temporal: 27 tablas y 460 filas sin diferencias. |
 | Sin notificaciones | No hay notificaciones in-app ni por correo, recuperación de contraseña por correo ni reservas recurrentes. |
 | Cuentas demo | Staging tiene cuentas ficticias con una contraseña compartida. Se deshabilitan al terminar la demostración. |
+| Validación con usuarios | La UAT y la sesión de usabilidad se ejecutaron con integrantes del equipo como validación interna, no con usuarios externos. Se declara en `INFORME-DE-PRUEBAS.pdf`. |
 
 La lista completa está en `DELIBERADAMENTE-NO-HECHO.md` de `infra-uni`.
 
@@ -82,5 +84,6 @@ La lista completa está en `DELIBERADAMENTE-NO-HECHO.md` de `infra-uni`.
 
 - **Local:** `git pull` en los tres repositorios y `iniciar.bat`. Flyway aplica `R__consolidar_sesiones_vigentes.sql` y, si `db/demo` está habilitado, `V1001`.
 - **Staging:** despliegue automático desde `main`.
-- **Producción:** PR `main` → `production` y workflow `deploy-production.yml` con aprobación.
+- **Producción:** merge de `main` a `production`, workflow `deploy-production.yml` con aprobación y smoke. El frontend de producción conserva su rewrite al backend de producción y la CSP.
+- **Tags y releases:** `v1.0.0` publicado en los tres repositorios el 02/12/2026.
 - **Efecto visible:** al actualizar, las cuentas con varias sesiones conservan solo la más reciente. Las otras sesiones deben iniciar sesión de nuevo.

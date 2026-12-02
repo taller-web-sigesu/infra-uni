@@ -71,7 +71,7 @@ El 27/11/2026 se ejecutó una batería directa de 19 casos de prueba de caja neg
 | QA-16 | Funcional / Ciclo de vida | Transiciones completas Técnico (`EN_PROCESO` -> `RESUELTO`) y Supervisor (`CERRADO`) | Aprobado | Técnico no asignado recibió HTTP 404 y cierre prematuro HTTP 409; tras asignar `tecnico.ti.demo` (`id=7`): `EN_PROCESO` HTTP 200, `RESUELTO` HTTP 200 y `CERRADO` HTTP 200. |
 | QA-17 | Funcional / Admin | Gestión de usuarios y catálogos restringida a administrador | Aprobado | `admin.demo` obtiene HTTP 200 en `/admin/users`, `/admin/catalogs/areas` y `/admin/catalogs/request-statuses`; `ana.demo` recibe HTTP 403 en `/admin/users`. |
 | QA-18 | Seguridad / Indicadores | Dashboard global para admin y aislamiento de área para supervisor | Aprobado | Con `fechaDesde`/`fechaHasta`: `admin.demo` HTTP 200, `supervisor.ti.demo` en área 1 HTTP 200 y en área 3 (ajena) HTTP 403. |
-| QA-19 | Seguridad / Rate limit | Límite de intentos fallidos en `POST /api/v1/auth/login` en staging | Aprobado (revalidado) | 02/12/2026: intentos 1 a 5 con correo inexistente devolvieron HTTP 401 y a partir del 6.º la respuesta fue HTTP 429. Corregido con `server.forward-headers-strategy=framework` (PR #20) y revalidado sobre `6e34209`. |
+| QA-19 | Seguridad / Rate limit | Límite de intentos fallidos en `POST /api/v1/auth/login` en staging | Aprobado (revalidado) | 02/12/2026: intentos 1 a 5 con correo inexistente devolvieron HTTP 401 y a partir del 6.º la respuesta fue HTTP 429. Corregido con `server.forward-headers-strategy=framework` (PR #20) y revalidado sobre `6e34209`. También se revalidó en producción con el mismo resultado. |
 
 Resultado de la batería en staging: **19 aprobadas de 19 casos ejecutados**. `DEF-01` se corrigió y se revalidó el 02/12/2026.
 

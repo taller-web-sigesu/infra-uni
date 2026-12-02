@@ -38,6 +38,8 @@ Estado verificado al 02/12/2026 sobre la rama `main` de los tres repositorios de
 | `frontend-uni` | `v1.0.0` | <https://github.com/taller-web-sigesu/frontend-uni/releases/tag/v1.0.0> |
 | `infra-uni` | `v1.0.0` | <https://github.com/taller-web-sigesu/infra-uni/releases/tag/v1.0.0> |
 
+Smoke de producción del 02/12/2026: backend `6e34209` con `health`/`status` en 200 y rate limit de login activo (`429` desde el sexto intento); frontend `f04f3a6` con `/login` en 200 y CSP activa.
+
 ### Pull Requests clave de Fase IV
 
 - `backend-uni`: [PR #16 Sesión única](https://github.com/taller-web-sigesu/backend-uni/pull/16), [PR #17 Datos demo y reglas](https://github.com/taller-web-sigesu/backend-uni/pull/17), [PR #18 Observabilidad y seguridad](https://github.com/taller-web-sigesu/backend-uni/pull/18), [PR #19 Migración demo idempotente](https://github.com/taller-web-sigesu/backend-uni/pull/19), [PR #20 Rate limit tras proxy](https://github.com/taller-web-sigesu/backend-uni/pull/20).

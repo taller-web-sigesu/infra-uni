@@ -58,7 +58,7 @@ Cada repositorio tiene su propio tag `v1.0.0`. El tag apunta al último commit d
 | Producción | <https://frontend-uni-wx9m.vercel.app> | <https://uniservice-backend-prod.onrender.com> | `production` |
 | Local | <http://localhost:3000> | <http://localhost:8080> | Cualquiera (Docker Compose) |
 
-Smoke de producción verificado el 02/12/2026: backend `health`/`status` en 200, frontend `/login` en 200 y cabecera CSP activa.
+Smoke de producción verificado el 02/12/2026: backend `health`/`status` en 200, frontend `/login` en 200, cabecera CSP activa y rate limit de login operativo (5 respuestas `401` y luego `429`).
 
 ## 5. Historial de versiones
 

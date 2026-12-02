@@ -51,7 +51,7 @@ Versión, release notes, informe final de las Fases I–IV, manual de usuario, m
 
 ## 2. Correcciones
 
-- **Rate limit detrás del proxy de Render** ([backend-uni#20](https://github.com/taller-web-sigesu/backend-uni/pull/20)). Se activó `server.forward-headers-strategy=framework` para usar la IP reenviada por el proxy y se agregó una prueba de integración con `X-Forwarded-For`. Revalidado en staging el 02/12/2026: cinco intentos fallidos devuelven `401` y el sexto `429`. Cierra `DEF-01`.
+- **Rate limit detrás del proxy de Render** ([backend-uni#20](https://github.com/taller-web-sigesu/backend-uni/pull/20)). Se activó `server.forward-headers-strategy=framework` para usar la IP reenviada por el proxy y se agregó una prueba de integración con `X-Forwarded-For`. Revalidado en staging y producción el 02/12/2026: cinco intentos fallidos devuelven `401` y el sexto `429`. Cierra `DEF-01`.
 - Se eliminaron los tags `v1.0.0` antiguos (`c8fe871`, `9d88468` y `67475d8`) para que `v1.0.0` apunte únicamente al `main` final.
 - Se sanitizaron los resúmenes k6. Las evidencias no contienen JWT ni datos privados del setup.
 - E2E de categorías: la prueba espera la recarga de la tabla ([frontend-uni#22](https://github.com/taller-web-sigesu/frontend-uni/pull/22)).

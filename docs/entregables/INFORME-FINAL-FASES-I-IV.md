@@ -1292,6 +1292,8 @@ Pruebas nuevas de la Fase IV: `AuthIT` (sesión única, revocación de JWT y ref
 
 **Escaneo de secretos.** Gitleaks 8.28.0 sobre la historia y el árbol de `backend-uni` e `infra-uni`: una coincidencia en total, un falso positivo, y ninguna credencial real. El procedimiento de rotación está en el informe de seguridad.
 
+**Producción.** El 02/12/2026 se promovió `v1.0.0`: backend `6e34209` con `health`/`status` en 200 y rate limit de login activo (`429` desde el sexto intento); frontend `f04f3a6` con `/login` en 200, CSP activa y rewrite al backend de producción.
+
 ### 18.5 Observabilidad
 
 Verificada en local con Prometheus, Blackbox, Tempo y Grafana: tres targets UP, `probe_success=1` y log JSON y span de Tempo con el mismo `traceId` y `spanId`. Las seis alertas se dispararon y se recuperaron con fixtures de `promtool`.

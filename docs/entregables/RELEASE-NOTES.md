@@ -31,7 +31,7 @@ Versión anterior: `v1.0.0-rc.2` (16/11/2026). Documento actualizado el 02/12/20
 ### 1.4 Seguridad
 
 - Matriz de autorización por rol, método, ruta y recurso para las 64 operaciones de la API, Swagger y Actuator.
-- Regresiones nuevas de autorización por recurso, adjuntos, descargas firmadas, Swagger y Actuator. Resultado: 13 pruebas unitarias y 94 de integración, sin fallos.
+- Regresiones nuevas de autorización por recurso, adjuntos, descargas firmadas, Swagger y Actuator. Resultado: 13 pruebas unitarias y 95 de integración, sin fallos.
 - **SAST:** CodeQL en backend y frontend; **DAST activo** con OWASP ZAP 2.17.0 sobre login, Swagger UI y estado de staging. Sin hallazgos altos. Escaneo de secretos con Gitleaks 8.28.0.
 - Procedimiento de rotación de secretos documentado.
 

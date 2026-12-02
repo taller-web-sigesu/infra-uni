@@ -194,9 +194,9 @@ Los secretos viven en **GitHub Secrets** y en las variables de **Render** y **Ve
 | Unitarias frontend | Vitest + Testing Library | `frontend-uni/src/**/*.test.*` | `npm test` |
 | E2E | Playwright | `frontend-uni/e2e/` | `npm run test:e2e` (`E2E_API=real` contra Compose) |
 | Accesibilidad | axe + Playwright | `frontend-uni/e2e/a11y.spec.js` | `npm run test:e2e` |
-| Carga, estrés y smoke | k6 | `infra-uni/tests/performance/` | `run-local.ps1 -Scenario load|stress` |
+| Carga, estrés y smoke | k6 | `infra-uni/tests/performance/` | `run-local.ps1 -Scenario load` o `stress` |
 
-Resultado de referencia de la Fase IV: **13 unitarias y 94 de integración** en el backend, sin fallos. Las mediciones k6 están en `infra-uni/docs/fase-4/performance-p2.md`.
+Resultado de referencia de la Fase IV: **13 unitarias y 95 de integración** en el backend, sin fallos. Las mediciones k6 están en `infra-uni/docs/fase-4/performance-p2.md`.
 
 ## 10. CI/CD y despliegue
 

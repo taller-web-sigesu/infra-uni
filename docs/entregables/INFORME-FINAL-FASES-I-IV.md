@@ -1285,8 +1285,8 @@ Pruebas nuevas de la Fase IV: `AuthIT` (sesión única, revocación de JWT y ref
 | SEG-02 | Informativa | `Access-Control-Allow-Origin: *` en recursos estáticos públicos, sin credenciales. | Clasificado. |
 | SEG-03 | Informativa | Gitleaks: clave ficticia en una prueba unitaria. | Falso positivo. |
 | SEG-04 | Baja | Contraseña generada en XML de `target/` (no versionados). | Revisar al publicar evidencias. |
-| SEG-05 | Cerrado | SHA de staging confirmado en Render (`6e34209`); health/status 200 y smoke en verde. |
-| SEG-06 | Aceptado | Pila de observabilidad local; no se despliega en Render free. |
+| SEG-05 | Informativa | SHA de staging confirmado en Render (`6e34209`). | Cerrado: health/status 200 y smoke en verde. |
+| SEG-06 | Baja | Pila de observabilidad local; no se despliega en Render free. | Aceptado como limitación. |
 | SEG-07 | Informativa | Cuentas demo con contraseña compartida en staging. | Deshabilitarlas tras la sustentación. |
 | DEF-01 | Media | Rate limit de login no activaba `429` detrás del proxy de Render. | **Cerrado.** Corregido con `forward-headers-strategy=framework` y prueba con `X-Forwarded-For` (PR #20); revalidado en staging el 02/12/2026. |
 

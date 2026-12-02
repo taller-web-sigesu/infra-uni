@@ -1260,7 +1260,7 @@ La arquitectura de la sección 12 se mantiene: monolito modular Spring Boot, SPA
 | Tipo | Herramienta | Resultado de referencia |
 | :---- | :---- | :---- |
 | Unitarias backend | JUnit 5 + Mockito | 13, sin fallos. |
-| Integración backend | Spring Boot Test + Testcontainers (MySQL 8.4.13) | 94, sin fallos, errores ni omitidas, en el candidato con las regresiones de seguridad. |
+| Integración backend | Spring Boot Test + Testcontainers (MySQL 8.4.13) | 95, sin fallos, errores ni omitidas, en el candidato con las regresiones de seguridad. |
 | Contrato API | `OpenApiContractIT` + Redocly | 64 operaciones verificadas. |
 | Unitarias frontend | Vitest + Testing Library | Suite en `src/**/*.test.*`, ejecutada en CI. |
 | E2E | Playwright | Sesión, solicitudes, reservas, administración y accesibilidad. |

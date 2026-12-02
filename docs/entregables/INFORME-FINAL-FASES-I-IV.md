@@ -22,7 +22,7 @@ Albert Marco Aurelio Huaman Ñahuinlla
 **Profesor:** Candela Arce, David Felix  
 **2026-II**
 
-Versión `v1.0.0` · Última actualización: 22/11/2026
+Versión `v1.0.0` · Última actualización: 02/12/2026
 
 </div>
 

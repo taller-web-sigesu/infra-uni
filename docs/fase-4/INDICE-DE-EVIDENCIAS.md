@@ -101,7 +101,7 @@ Smoke de producción del 02/12/2026: backend `6e34209` con `health`/`status` en 
 | Backend Producción (Salud) | <https://uniservice-backend-prod.onrender.com/actuator/health> |
 | Guion de demostración | Drive: `08-Demostracion/GUION-DE-DEMOSTRACION.pdf` |
 | Acta UAT y sesión de usabilidad | Incluidas en `02-Documentacion/INFORME-DE-PRUEBAS.pdf` (secciones 7 y 8), con validación interna |
-| Video de respaldo de la demo | Recorrido guiado por los flujos principales en staging (1:42, WebM) | Drive: `08-Demostracion/DEMO-RESPALDO-v1.0.0.webm` |
+| Video de respaldo de la demo | Recorrido guiado por los flujos principales en staging (1:42, WebM): Drive `08-Demostracion/DEMO-RESPALDO-v1.0.0.webm` |
 
 ## 8. Matriz de entregables PDF en el Drive
 

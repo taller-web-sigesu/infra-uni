@@ -5,7 +5,7 @@
 **Gestal / UniService**  
 Sistema Web para la Gestión Integral de Servicios Universitarios
 
-Versión `v1.0.0` · 22/11/2026
+Versión `v1.0.0` · 02/12/2026
 
 Grupo 3 · Taller de construcción de software web · UNMSM, FISI, 2026-II
 

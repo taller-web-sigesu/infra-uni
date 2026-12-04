@@ -75,7 +75,7 @@ Cada sesión debe quedar en `infra-uni/docs/ai/AI_USAGE_LOG.md`. Como mínimo:
 
 ## 6. Estado actual
 
-El registro existe en `docs/ai/AI_USAGE_LOG.md`. Las filas históricas deben completar el campo **Responsable** y agregar las sesiones de QA, rediseño del login y despliegue staging.
+El registro existe en `docs/ai/AI_USAGE_LOG.md` y cubre las sesiones de Fase IV: QA y caja negra, rediseño de login, UI/UX, observabilidad, seguridad, performance, release y cierre documental. Todas las filas tienen responsable, validación y modificaciones. El informe final resume una selección de filas; el registro completo es la fuente de verdad.
 
 ## 7. Evidencia para la presentación
 

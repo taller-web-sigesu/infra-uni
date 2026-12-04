@@ -1102,7 +1102,7 @@ La Fase IV, última del curso, convierte el Release Candidate en la versión fin
 | Sesión única por cuenta | Implementada y probada, incluida la concurrencia. | [backend-uni#16](https://github.com/taller-web-sigesu/backend-uni/pull/16) |
 | Datos de demostración | Laboratorio 10, Cancha deportiva y cuentas de Servicios Generales en `db/demo/V1001`. | [backend-uni#17](https://github.com/taller-web-sigesu/backend-uni/pull/17) |
 | Observabilidad | Métricas, trazas, logs correlacionados, dashboard, seis alertas y runbook. | [backend-uni#18](https://github.com/taller-web-sigesu/backend-uni/pull/18), `docs/fase-4/observabilidad-p2.md` |
-| Seguridad | Matriz de autorización, regresiones nuevas, ZAP pasivo y Gitleaks. | `docs/fase-4/INFORME-SEGURIDAD-P2.md`, `MATRIZ-AUTORIZACION-P2.md` |
+| Seguridad | Matriz de autorización, regresiones nuevas, DAST activo y Gitleaks. | `docs/fase-4/INFORME-SEGURIDAD-P2.md`, `RESUMEN-DAST.md`, `MATRIZ-AUTORIZACION-P2.md` |
 | Rendimiento | Carga, estrés y smoke con k6. | [infra-uni#26](https://github.com/taller-web-sigesu/infra-uni/pull/26), `docs/fase-4/performance-p2.md` |
 | UI/UX | Diez mejoras acordadas y revisión de pantallas adicionales. | `ANEXO-MEJORAS-UI-UX.pdf` |
 | Pruebas de aceptación y usuario | UAT, usabilidad, accesibilidad y cross-browser. | `INFORME-DE-PRUEBAS.pdf` |

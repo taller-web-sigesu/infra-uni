@@ -5,56 +5,98 @@
 <title>Presentación — Gestal v1.0.0</title>
 <style>
   @page { size: 13.333in 7.5in; margin: 0; }
-  :root { --azul: #1d3f72; --amarillo: #f9c80e; --tinta: #1f2733; --gris: #5b6472; --suave: #f3f6fa; --borde: #d5dbe3; }
+  :root {
+    --azul: #1d3f72;
+    --azul-2: #2f5d9a;
+    --amarillo: #f9c80e;
+    --tinta: #1f2733;
+    --gris: #5b6472;
+    --suave: #f3f6fa;
+    --borde: #d5dbe3;
+    --verde: #1f7a4d;
+    --rojo: #b42318;
+  }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: #fff; font-family: "Segoe UI", Calibri, Arial, sans-serif; color: var(--tinta); }
-  .slide { width: 13.333in; height: 7.5in; padding: 0.55in 0.75in 0.5in; position: relative; overflow: hidden; break-after: page; display: flex; flex-direction: column; }
+  .slide { width: 13.333in; height: 7.5in; padding: 0.5in 0.7in 0.45in; position: relative; overflow: hidden; break-after: page; display: flex; flex-direction: column; }
   .slide:last-child { break-after: auto; }
   .slide::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 0.14in; background: var(--azul); }
-  .slide footer { position: absolute; left: 0.75in; right: 0.75in; bottom: 0.22in; display: flex; justify-content: space-between; font-size: 10pt; color: var(--gris); }
-  h1 { font-size: 34pt; color: var(--azul); margin: 0 0 0.15in; }
-  h2 { font-size: 26pt; color: var(--azul); margin: 0 0 0.25in; padding-bottom: 0.08in; border-bottom: 3px solid var(--amarillo); display: inline-block; }
-  h3 { font-size: 15pt; margin: 0 0 0.08in; color: var(--azul); }
-  p, li { font-size: 15pt; line-height: 1.38; }
-  ul { margin: 0; padding-left: 0.3in; }
-  li { margin-bottom: 0.07in; }
-  code { font-family: Consolas, monospace; font-size: 0.9em; background: var(--suave); padding: 0 4px; border-radius: 3px; }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45in; flex: 1; }
-  .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.3in; }
-  .card { background: var(--suave); border: 1px solid var(--borde); border-radius: 10px; padding: 0.2in 0.25in; }
-  .card p, .card li { font-size: 13pt; }
-  .kpi { font-size: 30pt; font-weight: 700; color: var(--azul); line-height: 1; }
-  .kpi small { display: block; font-size: 11pt; font-weight: 400; color: var(--gris); margin-top: 6px; }
+  .slide footer { position: absolute; left: 0.7in; right: 0.7in; bottom: 0.2in; display: flex; justify-content: space-between; font-size: 10pt; color: var(--gris); }
+  h1 { font-size: 34pt; color: var(--azul); margin: 0 0 0.12in; line-height: 1.05; }
+  h2 { font-size: 25pt; color: var(--azul); margin: 0 0 0.18in; padding-bottom: 0.06in; border-bottom: 3px solid var(--amarillo); display: inline-block; }
+  h3 { font-size: 14pt; margin: 0 0 0.07in; color: var(--azul); }
+  p, li { font-size: 14.5pt; line-height: 1.34; }
+  ul { margin: 0; padding-left: 0.28in; }
+  li { margin-bottom: 0.055in; }
+  code { font-family: Consolas, monospace; font-size: 0.88em; background: var(--suave); padding: 0 4px; border-radius: 3px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4in; flex: 1; min-height: 0; }
+  .cols-wide { grid-template-columns: 1.25fr 1fr; }
+  .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25in; }
+  .card { background: var(--suave); border: 1px solid var(--borde); border-radius: 10px; padding: 0.17in 0.21in; }
+  .card p, .card li { font-size: 12.5pt; }
+  .card h3 { margin-top: 0; }
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.16in; margin: 0.12in 0 0.2in; }
+  .metric { background: var(--suave); border: 1px solid var(--borde); border-radius: 10px; padding: 0.13in 0.15in; }
+  .metric b { display: block; font-size: 25pt; color: var(--azul); line-height: 1; }
+  .metric span { display: block; font-size: 10.5pt; color: var(--gris); margin-top: 4px; line-height: 1.2; }
+  .kpi { font-size: 29pt; font-weight: 700; color: var(--azul); line-height: 1; }
+  .kpi small { display: block; font-size: 10.5pt; font-weight: 400; color: var(--gris); margin-top: 6px; line-height: 1.2; }
+  .table-sm { font-size: 11.5pt; }
+  .table-sm th, .table-sm td { padding: 4px 8px; }
   table { border-collapse: collapse; width: 100%; font-size: 12.5pt; }
   th { background: var(--azul); color: #fff; text-align: left; padding: 6px 10px; }
   td { border-bottom: 1px solid var(--borde); padding: 6px 10px; vertical-align: top; }
   img { max-width: 100%; max-height: 100%; border: 1px solid var(--borde); border-radius: 8px; }
   .shot { display: flex; align-items: center; justify-content: center; min-height: 0; }
-  .shot img { max-height: 4.9in; }
+  .shot img { max-height: 4.6in; }
+  .shot-tall img { max-height: 4.95in; }
   .portada { justify-content: center; background: linear-gradient(135deg, #fff 60%, #fdf3c4); }
-  .portada h1 { font-size: 46pt; }
-  .portada .sub { font-size: 20pt; color: var(--gris); margin: 0 0 0.35in; }
-  .portada .meta { font-size: 13pt; color: var(--gris); line-height: 1.5; }
-  .tag { display: inline-block; background: var(--amarillo); color: var(--tinta); font-weight: 700; border-radius: 6px; padding: 2px 10px; font-size: 13pt; }
-  .arq { font-family: Consolas, monospace; font-size: 12.5pt; background: var(--suave); border: 1px solid var(--borde); border-radius: 10px; padding: 0.2in 0.3in; white-space: pre; line-height: 1.35; }
-  .flow { display: flex; gap: 0.12in; align-items: center; flex-wrap: wrap; margin: 0.1in 0 0.25in; }
-  .flow span { background: var(--azul); color: #fff; border-radius: 6px; padding: 6px 12px; font-size: 13pt; }
-  .flow b { color: var(--gris); font-size: 16pt; }
+  .portada h1 { font-size: 46pt; margin-bottom: 0.08in; }
+  .portada .sub { font-size: 19pt; color: var(--gris); margin: 0 0 0.28in; }
+  .portada .meta { font-size: 12.5pt; color: var(--gris); line-height: 1.5; margin: 0; }
+  .portada .metrics { margin-top: 0.3in; margin-bottom: 0; }
+  .tag { display: inline-block; background: var(--amarillo); color: var(--tinta); font-weight: 700; border-radius: 6px; padding: 2px 10px; font-size: 12.5pt; }
+  .pill { display: inline-block; border-radius: 999px; padding: 2px 9px; font-size: 10.5pt; font-weight: 600; }
+  .pill-ok { background: #e6f4ea; color: #1f7a4d; }
+  .pill-warn { background: #fff4e5; color: #8a4b00; }
+  .pill-bad { background: #fdecea; color: #b42318; }
+  .note { background: #fff8dc; border-left: 4px solid var(--amarillo); padding: 0.1in 0.14in; font-size: 11.5pt; color: var(--tinta); margin-top: 0.12in; }
+  .note-blue { background: #eef4fb; border-left-color: var(--azul); }
+  .small { font-size: 11pt; color: var(--gris); }
+  .tiny { font-size: 9.5pt; color: var(--gris); }
+  .tight li { margin-bottom: 0.025in; }
+  .list-2 { columns: 2; column-gap: 0.35in; }
+  .list-2 li { break-inside: avoid; }
+  .arq { font-family: Consolas, monospace; font-size: 11.5pt; background: var(--suave); border: 1px solid var(--borde); border-radius: 10px; padding: 0.18in 0.25in; white-space: pre; line-height: 1.35; }
+  .flow { display: flex; gap: 0.1in; align-items: center; flex-wrap: wrap; margin: 0.08in 0 0.18in; }
+  .flow span { background: var(--azul); color: #fff; border-radius: 6px; padding: 5px 10px; font-size: 11.5pt; }
+  .flow b { color: var(--gris); font-size: 15pt; }
   .muted { color: var(--gris); }
+  .center { text-align: center; }
+  .mt { margin-top: 0.15in; }
+  .mb0 { margin-bottom: 0; }
 </style>
 </head>
 <body>
 
+<!-- 1. PORTADA -->
 <section class="slide portada">
-  <span class="tag">v1.0.0 · Release final</span>
-  <h1 style="margin-top:0.25in">Gestal / UniService</h1>
-  <p class="sub">Sistema Web para la Gestión Integral de Servicios Universitarios</p>
+  <span class="tag">v1.0.0 · Release final · 02/12/2026</span>
+  <h1 style="margin-top:0.18in">Gestal / UniService</h1>
+  <p class="sub">Sistema Web Inteligente para la Gestión Integral de Servicios Universitarios</p>
   <p class="meta">Grupo 3 · Taller de construcción de software web · UNMSM, FISI, 2026-II<br>
-  Sebastian Andree Tejeda Alata (líder) · Marcos Luis Basualdo Ale · Bizarro Ortiz Luis Junior Alfredo ·
+  Sebastian Andree Tejada Alata (líder) · Marcos Luis Basualdo Ale · Bizarro Ortiz Luis Junior Alfredo ·<br>
   Gianpierre Rodrigo Dulanto Romero · Albert Marco Aurelio Huaman Ñahuinlla<br>
   Profesor: Candela Arce, David Felix</p>
+  <div class="metrics">
+    <div class="metric"><b>29</b><span>historias de usuario</span></div>
+    <div class="metric"><b>5</b><span>roles</span></div>
+    <div class="metric"><b>64</b><span>operaciones REST</span></div>
+    <div class="metric"><b>108</b><span>E2E aprobadas</span></div>
+  </div>
 </section>
 
+<!-- 2. PROBLEMA -->
 <section class="slide">
   <h2>El problema</h2>
   <div class="cols">
@@ -67,51 +109,68 @@
       </ul>
     </div>
     <div class="card">
-      <h3>Objetivo</h3>
+      <h3>Lo que resuelve Gestal</h3>
       <p>Un único canal web para <b>registrar, asignar, seguir, medir y auditar</b> las solicitudes de soporte informático, mantenimiento, biblioteca y servicios generales, y para <b>reservar ambientes</b>.</p>
+      <p class="small">Trazabilidad por solicitud, SLA, auditoría y indicadores para decidir.</p>
     </div>
   </div>
+  <div class="note note-blue">El problema del curso: pérdida, duplicación, falta de seguimiento, ausencia de trazabilidad y de indicadores.</div>
   <footer><span>Gestal v1.0.0</span><span>2</span></footer>
 </section>
 
+<!-- 3. ALCANCE -->
 <section class="slide">
   <h2>Alcance</h2>
-  <div class="cols3">
-    <div class="card"><div class="kpi">29<small>historias de usuario (HU-01 a HU-29)</small></div></div>
-    <div class="card"><div class="kpi">5<small>roles: estudiante, docente, técnico, supervisor, administrador</small></div></div>
-    <div class="card"><div class="kpi">64<small>operaciones REST documentadas en OpenAPI</small></div></div>
+  <div class="metrics">
+    <div class="metric"><b>29</b><span>HU-01 a HU-29</span></div>
+    <div class="metric"><b>5</b><span>roles</span></div>
+    <div class="metric"><b>64</b><span>operaciones REST</span></div>
+    <div class="metric"><b>9</b><span>indicadores</span></div>
   </div>
-  <div class="cols" style="margin-top:0.3in">
-    <ul>
-      <li>Solicitudes: registro, evidencias, comentarios, historial y encuesta.</li>
-      <li>Gestión: asignación por área, prioridad y ciclo de vida.</li>
-      <li>SLA, indicadores, exportación CSV y auditoría.</li>
-    </ul>
-    <ul>
-      <li>Reserva de ambientes con horarios, política y aprobación.</li>
-      <li>Administración de usuarios, catálogos, SLA y ambientes.</li>
-      <li class="muted">Fuera de alcance: notificaciones, pagos, chatbot, reservas recurrentes, transferencia entre áreas.</li>
-    </ul>
+  <div class="cols">
+    <div>
+      <h3>Incluye</h3>
+      <ul class="tight">
+        <li>Solicitudes: registro, evidencias, comentarios, historial y encuesta.</li>
+        <li>Gestión: asignación por área, prioridad y ciclo de vida.</li>
+        <li>SLA, indicadores, exportación CSV y auditoría.</li>
+        <li>Reserva de ambientes con horarios, política y aprobación.</li>
+        <li>Administración de usuarios, catálogos, SLA y ambientes.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Fuera de alcance</h3>
+      <ul class="tight">
+        <li>Notificaciones y recuperación por correo.</li>
+        <li>Pagos o facturación.</li>
+        <li>Chatbot con IA dentro del producto.</li>
+        <li>Reservas recurrentes y transferencia entre áreas.</li>
+      </ul>
+      <p class="small">Exclusiones conscientes en <code>DELIBERADAMENTE-NO-HECHO.md</code>.</p>
+    </div>
   </div>
   <footer><span>Gestal v1.0.0</span><span>3</span></footer>
 </section>
 
+<!-- 4. FASES -->
 <section class="slide">
   <h2>Fases del proyecto</h2>
-  <table>
-    <tr><th style="width:18%">Fase</th><th style="width:16%">Semanas</th><th>Resultado</th></tr>
-    <tr><td><b>I</b></td><td>1–4</td><td>Requisitos, épicas, HU con BDD, arquitectura, Figma y prototipo HTML/CSS/JS.</td></tr>
+  <table class="table-sm">
+    <tr><th style="width:10%">Fase</th><th style="width:12%">Semanas</th><th>Resultado</th></tr>
+    <tr><td><b>I</b></td><td>1–4</td><td>Requisitos, épicas, 29 HU con BDD, arquitectura, Figma y prototipo HTML/CSS/JS.</td></tr>
     <tr><td><b>II</b></td><td>5–10</td><td>MVP end-to-end: React + Spring Boot + MySQL, login, solicitudes, gestión y dashboard.</td></tr>
     <tr><td><b>III</b></td><td>11–13</td><td>OpenAPI, Docker, CI/CD, staging y producción, OWASP. Release Candidate <code>v1.0.0-rc.2</code>.</td></tr>
-    <tr><td><b>IV</b></td><td>14–16</td><td>Sesión única, observabilidad, seguridad, carga y estrés, UI/UX, UAT y manuales. <code>v1.0.0</code>.</td></tr>
+    <tr><td><b>IV</b></td><td>14–16</td><td>Sesión única, observabilidad, seguridad, carga y estrés, UI/UX, UAT interna y manuales. <code>v1.0.0</code>.</td></tr>
   </table>
+  <div class="note mt">Cierre: <b>3 repositorios</b>, <b>3 tags v1.0.0</b>, <b>staging y producción</b> con bases MySQL separadas.</div>
   <footer><span>Gestal v1.0.0</span><span>4</span></footer>
 </section>
 
+<!-- 5. ARQUITECTURA -->
 <section class="slide">
   <h2>Arquitectura</h2>
-  <div class="cols" style="grid-template-columns: 1.35fr 1fr">
-<div class="arq">Usuarios (5 roles)
+  <div class="cols cols-wide">
+    <div class="arq">Usuarios (5 roles)
      │ HTTPS
      ▼
 React 19 + Vite ──────── Vercel
@@ -122,24 +181,31 @@ Spring Boot 4 (monolito modular) ── Render
      ▼                         ▼
 MySQL 8.4 ── Railway    Prometheus · Tempo · Grafana</div>
     <div>
-      <ul>
+      <ul class="tight">
         <li><b>Monolito modular</b>: auth, requests, management, reservations, sla, dashboard y audit.</li>
         <li><b>Tres repositorios</b>: <code>frontend-uni</code>, <code>backend-uni</code> e <code>infra-uni</code>.</li>
         <li>Staging (<code>main</code>) y producción (<code>production</code>) con bases separadas.</li>
-        <li>Decisiones registradas en ADR-0001 a ADR-0005.</li>
+        <li>Decisiones en ADR-0001 a ADR-0005.</li>
+        <li>Contrato OpenAPI versionado y validado en CI.</li>
       </ul>
     </div>
   </div>
   <footer><span>Gestal v1.0.0</span><span>5</span></footer>
 </section>
 
+<!-- 6. FLUJO PRINCIPAL -->
 <section class="slide">
   <h2>Flujo principal</h2>
-  <div class="flow"><span>Estudiante registra</span><b>→</b><span>Nuevo</span><b>→</b><span>Supervisor asigna</span><b>→</b><span>Técnico atiende</span><b>→</b><span>Resuelto</span><b>→</b><span>Supervisor cierra</span><b>→</b><span>Encuesta</span></div>
+  <div class="flow">
+    <span>Estudiante registra</span><b>→</b><span>Nuevo</span><b>→</b><span>Supervisor asigna</span><b>→</b>
+    <span>Técnico atiende</span><b>→</b><span>Resuelto</span><b>→</b><span>Supervisor cierra</span><b>→</b><span>Encuesta</span>
+  </div>
   <div class="shot" style="flex:1"><img src="assets/manual/13-estudiante-detalle.png" alt="Detalle de solicitud con historial"></div>
+  <div class="note">6 estados, transiciones validadas y auditoría por cambio. Una transición inválida responde <code>409</code>.</div>
   <footer><span>Gestal v1.0.0</span><span>6</span></footer>
 </section>
 
+<!-- 7. DEMOSTRACIÓN -->
 <section class="slide">
   <h2>Demostración</h2>
   <div class="cols">
@@ -152,135 +218,218 @@ MySQL 8.4 ── Railway    Prometheus · Tempo · Grafana</div>
         <li>Supervisor de Servicios Generales: aprueba la reserva de la <b>cancha</b>.</li>
         <li>Administrador: usuarios, catálogos e indicadores.</li>
       </ol>
-      <p class="muted" style="font-size:12pt">Plan B: Docker Compose local o video. Guion en <code>GUION-DE-DEMOSTRACION.pdf</code>.</p>
+      <p class="small">Plan B: Docker Compose local o video. Guion en <code>GUION-DE-DEMOSTRACION.pdf</code>.</p>
     </div>
     <div class="card">
       <h3>Entornos</h3>
-      <p>Staging: <code>frontend-uni-tdk7.vercel.app</code><br>Producción: <code>frontend-uni-wx9m.vercel.app</code><br>Local: <code>localhost:3000</code></p>
-      <h3 style="margin-top:0.2in">Cuentas demo</h3>
+      <p>Staging: <code>frontend-uni-tdk7.vercel.app</code><br>
+      Producción: <code>frontend-uni-wx9m.vercel.app</code><br>
+      Local: <code>localhost:3000</code></p>
+      <h3 style="margin-top:0.18in">Cuentas demo</h3>
       <p><code>*.demo@universidad.example</code><br>Solo en staging y local.</p>
+      <p class="small">Datos: <code>LAB-10</code>, <code>CANCHA-01</code>, 7 cuentas por rol.</p>
     </div>
   </div>
   <footer><span>Gestal v1.0.0</span><span>7</span></footer>
 </section>
 
+<!-- 8. UI/UX -->
 <section class="slide">
-  <h2>Pruebas</h2>
-  <div class="cols3">
-    <div class="card"><div class="kpi">13 + 94<small>pruebas unitarias + de integración (backend), 0 fallos</small></div></div>
-    <div class="card"><div class="kpi">0 %<small>errores en carga y estrés con k6</small></div></div>
-    <div class="card"><div class="kpi">40 req/s<small>sostenidas en estrés, p95 de 15,5 ms</small></div></div>
+  <h2>UI/UX</h2>
+  <div class="cols">
+    <div>
+      <ul class="tight" style="font-size:12.5pt">
+        <li><b>Cerrar sesión</b> al pie del sidebar, también en móvil.</li>
+        <li><b>Breadcrumbs</b> «Inicio / Usuarios», «Inicio / Catálogos».</li>
+        <li><b>Sidebar colapsable</b> con estado persistido y foco visible.</li>
+        <li><b>UNMSM</b> como institución en login, topbar y pestaña.</li>
+        <li><b>Marca en el sidebar</b>, no duplicada en la topbar.</li>
+        <li><b>Opción activa</b> con borde izquierdo y fondo suave.</li>
+        <li><b>Inicio del admin</b> con indicadores y 6 accesos rápidos.</li>
+        <li><b>Usuarios</b>: editar azul, desactivar y restablecer.</li>
+        <li><b>Catálogos</b>: editar azul y desactivar; estados sin cambio.</li>
+        <li><b>Reservas</b>: ojo y código clicable en la aprobación.</li>
+      </ul>
+      <p class="small">Axe: 0 infracciones críticas/graves; teclado, foco y responsive 360 px verificados.</p>
+    </div>
+    <div class="shot shot-tall"><img src="assets/manual/40-admin-inicio.png" alt="Inicio del administrador con indicadores y accesos rápidos"></div>
   </div>
-  <table style="margin-top:0.3in">
-    <tr><th>Tipo</th><th>Herramienta</th></tr>
-    <tr><td>Unitarias e integración</td><td>JUnit 5, Testcontainers (MySQL real), Vitest</td></tr>
-    <tr><td>E2E y accesibilidad</td><td>Playwright + axe</td></tr>
-    <tr><td>Contrato API</td><td>OpenAPI + Redocly + <code>OpenApiContractIT</code></td></tr>
-    <tr><td>Carga, estrés y smoke</td><td>k6 2.4.0</td></tr>
-    <tr><td>Aceptación y usabilidad</td><td>UAT con usuarios (ver <code>INFORME-DE-PRUEBAS.pdf</code>)</td></tr>
-  </table>
   <footer><span>Gestal v1.0.0</span><span>8</span></footer>
 </section>
 
+<!-- 9. PRUEBAS -->
 <section class="slide">
-  <h2>Seguridad</h2>
-  <div class="cols">
-    <ul>
-      <li>JWT de 15 min en memoria + refresh rotativo en cookie <code>HttpOnly</code>.</li>
-      <li><b>Sesión única</b>: un login nuevo revoca la sesión anterior.</li>
-      <li>RBAC + control por recurso: <code>404</code> fuera de alcance, <code>403</code> sin permiso.</li>
-      <li>Límites de intentos (<code>429</code>), validación de archivos y descargas firmadas.</li>
-      <li>Actuator protegido; solo <code>health</code> es público.</li>
-    </ul>
-    <div class="card">
-      <h3>Verificación</h3>
-      <ul>
-        <li>Matriz de autorización de las 64 operaciones.</li>
-        <li>OWASP ZAP pasivo sobre staging.</li>
-        <li>Gitleaks en la historia: 0 credenciales reales.</li>
-        <li>CodeQL y revisión de dependencias en CI.</li>
-        <li class="muted">Pendiente: CSP en el frontend (SEG-01).</li>
-      </ul>
-    </div>
+  <h2>Pruebas</h2>
+  <div class="metrics">
+    <div class="metric"><b>13 + 95</b><span>unitarias + integración backend</span></div>
+    <div class="metric"><b>289</b><span>Vitest frontend</span></div>
+    <div class="metric"><b>108</b><span>E2E aprobadas (+4 omitidas)</span></div>
+    <div class="metric"><b>19</b><span>casos de caja negra</span></div>
   </div>
+  <table class="table-sm">
+    <tr><th>Tipo</th><th>Herramienta</th><th>Resultado</th></tr>
+    <tr><td>Unitarias e integración</td><td>JUnit 5, Testcontainers (MySQL 8.4), Vitest</td><td>13 + 95 · 289, sin fallos</td></tr>
+    <tr><td>E2E y accesibilidad</td><td>Playwright + axe (Chromium, mobile, Firefox, WebKit)</td><td>108 aprobadas, 4 omitidas, 0 graves</td></tr>
+    <tr><td>Contrato API</td><td>OpenAPI + Redocly + <code>OpenApiContractIT</code></td><td>64 operaciones</td></tr>
+    <tr><td>Carga, estrés y smoke</td><td>k6 2.4.0</td><td>0 % errores</td></tr>
+    <tr><td>Aceptación y usabilidad</td><td>UAT interna con 5 integrantes</td><td>Declarada como limitación</td></tr>
+  </table>
+  <div class="note">La UAT y la usabilidad son <b>validación interna</b>, no usuarios externos. Se declara en la diapositiva de limitaciones.</div>
   <footer><span>Gestal v1.0.0</span><span>9</span></footer>
 </section>
 
+<!-- 10. SEGURIDAD -->
 <section class="slide">
-  <h2>Observabilidad</h2>
-  <div class="cols" style="grid-template-columns: 1.3fr 1fr">
-    <div class="shot"><img src="assets/informe/grafana-dashboard.png" alt="Dashboard de Grafana"></div>
+  <h2>Seguridad</h2>
+  <div class="metrics">
+    <div class="metric"><b>0</b><span>hallazgos altos en DAST</span></div>
+    <div class="metric"><b>64</b><span>operaciones en la matriz</span></div>
+    <div class="metric"><b>2</b><span>SAST: backend y frontend</span></div>
+    <div class="metric"><b>0</b><span>secretos reales (backend/infra)</span></div>
+  </div>
+  <div class="cols">
     <div>
-      <ul>
-        <li><b>Métricas</b>: Micrometer y Prometheus (HTTP, JVM, Hikari, negocio).</li>
-        <li><b>Trazas</b>: OpenTelemetry → Tempo.</li>
-        <li><b>Logs JSON</b> con <code>correlationId</code>, <code>traceId</code> y <code>spanId</code>.</li>
-        <li><b>6 alertas</b>: health, 5xx, p95, pool, deploy y fuerza bruta.</li>
-        <li>Runbook por alerta.</li>
+      <h3>Controles</h3>
+      <ul class="tight">
+        <li>JWT de 15 min en memoria + refresh rotativo en cookie <code>HttpOnly</code>.</li>
+        <li>Sesión única: un login nuevo revoca la anterior.</li>
+        <li>RBAC + control por recurso: <code>404</code> fuera de alcance, <code>403</code> sin permiso.</li>
+        <li>Rate limit de login (<code>429</code>), validación de archivos y descargas firmadas.</li>
+        <li>Actuator protegido; solo <code>health</code> es público.</li>
       </ul>
+    </div>
+    <div class="card">
+      <h3>Verificación</h3>
+      <ul class="tight">
+        <li><b>CSP</b> activa en staging y producción.</li>
+        <li><b>DAST activo</b> con OWASP ZAP 2.17.0: 0 altos.</li>
+        <li>CodeQL en backend y frontend; Gitleaks 8.28.0 en backend e infra.</li>
+        <li>Matriz de autorización de 64 operaciones.</li>
+        <li>IDOR, uploads, rate limit y sesión única probados.</li>
+      </ul>
+      <p class="small">Swagger/OpenAPI público por decisión de demo; restringible por entorno o rol.</p>
     </div>
   </div>
   <footer><span>Gestal v1.0.0</span><span>10</span></footer>
 </section>
 
+<!-- 11. OBSERVABILIDAD -->
 <section class="slide">
-  <h2>CI/CD y operación</h2>
-  <div class="flow"><span>Rama feature/*</span><b>→</b><span>PR + revisión</span><b>→</b><span>CI verde</span><b>→</b><span>main → staging</span><b>→</b><span>PR → production</span><b>→</b><span>Aprobación + smoke</span></div>
-  <div class="cols">
-    <ul>
-      <li><b>Backend</b>: lint OpenAPI, <code>mvn verify</code>, imagen y smoke, CodeQL, dependencias.</li>
-      <li><b>Frontend</b>: lint, Vitest, build y Playwright.</li>
-      <li><b>Infra</b>: Compose, variables, secretos y enlaces.</li>
-    </ul>
-    <ul>
-      <li>Respaldo diario de MySQL (Railway, 7 días).</li>
-      <li>Rollback al deploy anterior en Render o Vercel.</li>
-      <li>Tags inmutables: <code>v1.0.0-rc.2</code> → <code>v1.0.0</code>.</li>
-    </ul>
+  <h2>Observabilidad</h2>
+  <div class="cols cols-wide">
+    <div>
+      <div class="cols3" style="gap:0.15in">
+        <div class="card center"><div class="kpi">3<small>targets UP</small></div></div>
+        <div class="card center"><div class="kpi">6<small>alertas</small></div></div>
+        <div class="card center"><div class="kpi">1<small>traza correlacionada</small></div></div>
+      </div>
+      <ul class="tight mt">
+        <li><b>Métricas</b>: Micrometer y Prometheus (HTTP, JVM, Hikari, negocio).</li>
+        <li><b>Trazas</b>: OpenTelemetry → Tempo.</li>
+        <li><b>Logs JSON</b> con <code>correlationId</code>, <code>traceId</code> y <code>spanId</code>.</li>
+        <li><b>Dashboard</b> Grafana + Blackbox + deploy exporter.</li>
+        <li><b>6 alertas</b>: health, 5xx, p95, pool, deploy y fuerza bruta.</li>
+        <li>Runbook por alerta y retención configurada (15/7 días).</li>
+      </ul>
+      <p class="small">Pila completa validada en local. Staging: health público mínimo y métricas protegidas; Render free no permite la pila completa.</p>
+    </div>
+    <div class="shot shot-tall"><img src="assets/informe/grafana-dashboard.png" alt="Dashboard de Grafana"></div>
   </div>
   <footer><span>Gestal v1.0.0</span><span>11</span></footer>
 </section>
 
+<!-- 12. PERFORMANCE -->
 <section class="slide">
-  <h2>Lecciones aprendidas</h2>
-  <div class="cols">
-    <ul>
-      <li><b>Decidir por escrito</b>: las ADR y las decisiones de Fase IV evitaron discusiones repetidas.</li>
-      <li><b>Probar contra la base real</b>: Testcontainers detectó problemas de concurrencia.</li>
-      <li><b>Identificar la revisión desplegada</b>: sin el SHA en staging, algunas verificaciones quedaron abiertas.</li>
-    </ul>
-    <ul>
-      <li><b>Sanitizar las evidencias</b> antes de publicarlas.</li>
-      <li><b>IA como apoyo revisado</b>: cada resultado se contrastó con código y ejecuciones.</li>
-      <li><b>Ramas y PR</b>: cinco personas, tres repositorios, sin confirmar en <code>main</code>.</li>
-    </ul>
+  <h2>Performance</h2>
+  <table class="table-sm">
+    <tr><th>Escenario</th><th>Peticiones</th><th>req/s</th><th>p95</th><th>Errores</th></tr>
+    <tr><td>Carga local (candidato)</td><td>1 480</td><td>11,01</td><td>21,89 ms</td><td>0 %</td></tr>
+    <tr><td>Estrés local (10 → 40 req/s)</td><td>4 659</td><td>40 máx.</td><td>15,49 ms</td><td>0 %</td></tr>
+    <tr><td>Smoke de staging</td><td>6</td><td>0,75</td><td>441,89 ms</td><td>0 %</td></tr>
+  </table>
+  <div class="cols3 mt">
+    <div class="card"><div class="kpi">40 req/s<small>sostenidas 45 s en estrés local</small></div></div>
+    <div class="card"><div class="kpi">1/10<small>conexiones Hikari usadas</small></div></div>
+    <div class="card"><div class="kpi">80 MiB<small>heap máximo observado</small></div></div>
   </div>
+  <div class="note">El estrés sostuvo 40 req/s sin errores; la saturación <b>no se alcanzó</b> en el entorno local. Se declara como límite de la prueba.</div>
   <footer><span>Gestal v1.0.0</span><span>12</span></footer>
 </section>
 
+<!-- 13. CI/CD Y OPERACIÓN -->
+<section class="slide">
+  <h2>CI/CD y operación</h2>
+  <div class="flow">
+    <span>Rama feature/*</span><b>→</b><span>PR + revisión</span><b>→</b><span>CI verde</span><b>→</b>
+    <span>main → staging</span><b>→</b><span>PR → production</span><b>→</b><span>Aprobación + smoke</span>
+  </div>
+  <div class="cols">
+    <div>
+      <h3>Pipeline</h3>
+      <ul class="tight">
+        <li><b>Backend</b>: lint OpenAPI, <code>mvn verify</code>, imagen y smoke, CodeQL, dependencias.</li>
+        <li><b>Frontend</b>: lint, Vitest, build, Playwright y CodeQL.</li>
+        <li><b>Infra</b>: Compose, variables, secretos y enlaces.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Operación</h3>
+      <ul class="tight">
+        <li>Respaldo diario de MySQL (Railway, 7 días).</li>
+        <li>Rollback al deploy anterior en Render o Vercel.</li>
+        <li>Tags inmutables: <code>v1.0.0-rc.2</code> → <code>v1.0.0</code>.</li>
+        <li>Staging desde <code>main</code>; producción desde <code>production</code> con aprobación y smoke.</li>
+        <li>Actuator protegido; Swagger público por decisión de demo.</li>
+      </ul>
+    </div>
+  </div>
+  <footer><span>Gestal v1.0.0</span><span>13</span></footer>
+</section>
+
+<!-- 14. LIMITACIONES -->
+<section class="slide">
+  <h2>Limitaciones y decisiones</h2>
+  <table class="table-sm">
+    <tr><th style="width:30%">Limitación</th><th style="width:35%">Estado</th><th>Mitigación / decisión</th></tr>
+    <tr><td>UAT y usabilidad internas</td><td>5 integrantes del equipo; no usuarios externos</td><td>Declarada; guion y tareas listos para una sesión externa.</td></tr>
+    <tr><td>Observabilidad completa</td><td>Pila local; staging con health y métricas protegidas</td><td>Render free no permite la pila; demo local reproducible.</td></tr>
+    <tr><td>Evidencias en producción</td><td>Almacenamiento local temporal</td><td>Supabase Storage como evolución; demo en la misma sesión.</td></tr>
+    <tr><td>Swagger/OpenAPI</td><td>Público en staging y producción</td><td>Decisión de demo; restringible por entorno o rol.</td></tr>
+    <tr><td>Estrés</td><td>40 req/s sin saturación</td><td>Se reporta el límite; no se inventa un punto de quiebre.</td></tr>
+    <tr><td>Notificaciones y correo</td><td>Fuera de alcance</td><td>Exclusión consciente documentada.</td></tr>
+  </table>
+  <div class="note">Ninguna limitación se presenta como “hecha”. El informe final y este deck usan la misma lectura.</div>
+  <footer><span>Gestal v1.0.0</span><span>14</span></footer>
+</section>
+
+<!-- 15. CIERRE -->
 <section class="slide">
   <h2>Cierre</h2>
   <div class="cols">
     <div>
       <h3>Entregado</h3>
-      <ul>
+      <ul class="tight">
         <li>Sistema desplegado en staging y producción.</li>
         <li><code>v1.0.0</code> en los tres repositorios.</li>
-        <li>13 PDF: versión, informes, manuales, evidencias, presentación y guion.</li>
+        <li>14 PDF + video de respaldo de la demo.</li>
+        <li>CI/CD, pruebas, seguridad y observabilidad.</li>
       </ul>
+      <p class="mt"><span class="pill pill-ok">29 HU</span> <span class="pill pill-ok">13 + 95 backend</span> <span class="pill pill-ok">289 Vitest</span> <span class="pill pill-ok">108 E2E</span></p>
     </div>
     <div class="card">
       <h3>Trabajo futuro</h3>
-      <ul>
-        <li>CSP y evidencias persistentes (Supabase).</li>
+      <ul class="tight">
+        <li>Evidencias persistentes en Supabase.</li>
         <li>Observabilidad gestionada en staging.</li>
-        <li>Notificaciones y recuperación de contraseña por correo.</li>
+        <li>Notificaciones y recuperación por correo.</li>
         <li>Reservas recurrentes y transferencia entre áreas.</li>
+        <li>UAT con usuarios externos.</li>
       </ul>
     </div>
   </div>
-  <p style="margin-top:0.3in; font-size:20pt; color:var(--azul)"><b>Gracias. ¿Preguntas?</b></p>
-  <footer><span>github.com/taller-web-sigesu</span><span>13</span></footer>
+  <p style="margin-top:0.28in; font-size:19pt; color:var(--azul)"><b>Gracias. ¿Preguntas?</b></p>
+  <p class="small">github.com/taller-web-sigesu · Gestal / UniService · v1.0.0</p>
+  <footer><span>Gestal v1.0.0</span><span>15</span></footer>
 </section>
 
 </body>

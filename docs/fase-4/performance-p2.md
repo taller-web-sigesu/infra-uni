@@ -127,6 +127,8 @@ El candidato completó el último peldaño sin activar condiciones de parada. La
 
 Inicio 20:14:04.663 y fin 20:14:12.725 (Lima). **SHA desplegado confirmado: `8136b68`**. La verificación final está en [`VERIFICACION-STAGING-FINAL.md`](../VERIFICACION-STAGING-FINAL.md). La consulta de deployments de GitHub no devolvió registros de staging. El último workflow `staging-smoke` consultado terminó con éxito para el head `b00e92b3500c1a85526372a9bb5c00a6f6ca4dc0` el 16 de noviembre. Su head identifica el workflow y no acredita el despliegue de Render el día de la medición. [Workflow de referencia](https://github.com/taller-web-sigesu/backend-uni/actions/runs/43970286002)
 
+> **Nota de cierre:** esta medición corresponde a la corrida de **staging base** del 21/11 (p95 553,21 ms). El smoke final del 27/11 sobre `8136b68` registró **p95 441,89 ms** en `VERIFICACION-STAGING-FINAL.md`. Son dos corridas distintas; no se comparan como si fueran la misma. El SHA final de staging es `6e34209` (02/12/2026).
+
 ```powershell
 $env:PERF_STAGING = 'authorized'
 $env:PERF_SUMMARY = 'docs/fase-4/evidencias-performance/staging-base/smoke-k6.json'

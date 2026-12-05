@@ -182,8 +182,8 @@ Los secretos viven en **GitHub Secrets** y en las variables de **Render** y **Ve
 - Límites: cinco intentos de login por correo e IP en 15 minutos, diez registros por IP y hora.
 - Adjuntos: validación de tipo y tamaño (JPG, PNG o PDF de hasta 5 MB, máximo cinco) y descarga autorizada con firma.
 - Actuator: solo `health` es público y no muestra detalles. Las métricas exigen la cuenta `prometheus` por Basic Auth.
-- CI: CodeQL, revisión de dependencias y Gitleaks (Fase IV). DAST: OWASP ZAP pasivo sobre staging.
-- Pendiente conocido: CSP en el frontend (SEG-01).
+- CI: CodeQL, revisión de dependencias y Gitleaks (Fase IV). DAST: OWASP ZAP activo sobre staging (0 hallazgos altos; detalle en `docs/fase-4/RESUMEN-DAST.md`).
+- CSP implementada en `frontend-uni/vercel.json` y verificada en staging y producción (SEG-01 cerrado).
 
 ## 9. Pruebas
 
@@ -297,8 +297,8 @@ docker compose exec -T mysql sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" "$MYSQ
 
 ## 14. Limitaciones técnicas conocidas
 
-- Sin CSP en el frontend (SEG-01).
-- Evidencias en disco temporal en Render.
-- La observabilidad en staging (recolección, trazas y destino de alertas) depende de confirmar el SHA desplegado.
-- Prueba de restauración de respaldos pendiente de evidencia.
+- Evidencias en disco temporal en Render; Supabase Storage queda como evolución (ADR-0004).
+- La pila completa de observabilidad se valida en local; staging expone `health` público mínimo y métricas protegidas. El canal externo de alertas y la retención de 30 días dependen del proveedor.
+- Swagger/OpenAPI se mantiene público en staging y producción por decisión de demo; puede restringirse por entorno o rol.
 - Render gratuito suspende el servicio sin tráfico: la primera petición tarda.
+- La UAT y la usabilidad se ejecutaron como validación interna con cinco integrantes; no sustituyen una sesión con usuarios externos.

@@ -1102,7 +1102,7 @@ La Fase IV, última del curso, convierte el Release Candidate en la versión fin
 | Sesión única por cuenta | Implementada y probada, incluida la concurrencia. | [backend-uni#16](https://github.com/taller-web-sigesu/backend-uni/pull/16) |
 | Datos de demostración | Laboratorio 10, Cancha deportiva y cuentas de Servicios Generales en `db/demo/V1001`. | [backend-uni#17](https://github.com/taller-web-sigesu/backend-uni/pull/17) |
 | Observabilidad | Métricas, trazas, logs correlacionados, dashboard, seis alertas y runbook. | [backend-uni#18](https://github.com/taller-web-sigesu/backend-uni/pull/18), `docs/fase-4/observabilidad-p2.md` |
-| Seguridad | Matriz de autorización, regresiones nuevas, ZAP pasivo y Gitleaks. | `docs/fase-4/INFORME-SEGURIDAD-P2.md`, `MATRIZ-AUTORIZACION-P2.md` |
+| Seguridad | Matriz de autorización, regresiones nuevas, DAST activo y Gitleaks. | `docs/fase-4/INFORME-SEGURIDAD-P2.md`, `RESUMEN-DAST.md`, `MATRIZ-AUTORIZACION-P2.md` |
 | Rendimiento | Carga, estrés y smoke con k6. | [infra-uni#26](https://github.com/taller-web-sigesu/infra-uni/pull/26), `docs/fase-4/performance-p2.md` |
 | UI/UX | Diez mejoras acordadas y revisión de pantallas adicionales. | `ANEXO-MEJORAS-UI-UX.pdf` |
 | Pruebas de aceptación y usuario | UAT, usabilidad, accesibilidad y cross-browser. | `INFORME-DE-PRUEBAS.pdf` |
@@ -1171,7 +1171,7 @@ El curso exige mantener un **registro de uso de IA** por cada utilización signi
 | Tema | Decisión | Motivo |
 | --- | --- | --- |
 | CSP | Se acepta el riesgo para el RC. | Vercel ya envía HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` y `Permissions-Policy`; una CSP no probada podía romper la demo. Se implementa en Fase IV. |
-| Swagger/Actuator públicos | Swagger/OpenAPI se mantienen públicos para la demo; Actuator solo expone `health` sin detalles. | La rúbrica exige API documentada. Se restringirán por red/rol en Fase IV. |
+| Swagger/Actuator públicos | Swagger/OpenAPI se mantiene público por decisión de demo; Actuator solo expone `health` sin detalles. | La rúbrica exige API documentada. La restricción por red/rol queda como opción de despliegue, no como pendiente. |
 | Rotación de secretos | Se documenta como procedimiento de Fase IV. | Rotar durante el RC invalidaría sesiones y credenciales de la demo. |
 | Threat model formal | No se elabora para el RC. | El mapeo OWASP y las pruebas de autorización cubren los riesgos principales; se considera documentación de Fase IV. |
 | DAST / OWASP ZAP | Fase IV. | La Fase III cubre SAST (CodeQL), dependencias y pruebas de autorización. |
@@ -1274,6 +1274,8 @@ Pruebas nuevas de la Fase IV: `AuthIT` (sesión única, revocación de JWT y ref
 ### 18.4 Seguridad
 
 **Controles implementados.** BCrypt, JWT de 15 minutos en memoria, refresh rotativo de 7 días en cookie `HttpOnly`, sesión única, RBAC con control por recurso (`404` fuera de alcance, `403` sin permiso), límites de intentos (`429`), validación de archivos por contenido, descarga firmada, secretos por entorno y Actuator protegido.
+
+**Swagger/OpenAPI.** Se mantiene público en staging y producción por decisión de demo; el contrato está versionado y puede restringirse por entorno o rol sin cambiar la API.
 
 **Matriz de autorización.** Cruza rol, método, ruta y recurso para las 64 operaciones, Swagger y Actuator, e indica qué prueba cubre cada fila (`MATRIZ-AUTORIZACION-P2.md`).
 

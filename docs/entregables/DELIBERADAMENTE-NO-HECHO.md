@@ -13,6 +13,7 @@
 | Integración con sistemas de la universidad | No implementada | Fuera del problema planteado. |
 | Reservas recurrentes o periódicas | No implementadas | La reserva simple está implementada; la recurrencia exige reglas adicionales. |
 | Varios roles por usuario | No implementado | Cada cuenta tiene un rol principal. |
+| CRUD de roles y permisos configurables | No implementado | Los roles son de dominio (5 roles fijos) y se asignan desde Usuarios; el catálogo es de solo lectura. Crear roles nuevos no aporta al alcance. |
 | Chatbot con IA dentro del producto | No implementado | El curso exige registrar el uso de IA en el desarrollo, no integrar un chatbot. |
 | Pagos o facturación | No implementados | Fuera del alcance del sistema de servicios universitarios. |
 
